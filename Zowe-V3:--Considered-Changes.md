@@ -2,7 +2,9 @@ This is a list of the possible changes that the CLI squad has considered for the
 
 - Migrate the imperative into the zowe/cli monorepo
   - Rename it - "framework-for-zowe-sdk"
+    - Renaming won't be done for V3
   - OR merge it into the `@zowe/core-for-zowe-sdk` package
+    - Merging with core won't be done for V3
 - Remove deprecated zowe profiles commands.
   - Replace the use of zowe profiles commands in automated tests.
 - Remove deprecated constants, options and methods
