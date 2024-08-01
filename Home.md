@@ -1,1 +1,1 @@
-Welcome to the zowe-cli wiki!
+Welcome to the Zowe CLI wiki!

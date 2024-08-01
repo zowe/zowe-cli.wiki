@@ -42,4 +42,4 @@ This is a list of the possible changes that the CLI squad has considered for the
 - ZE: ZoweDatasetNode should receive an options object for its constructor
 - Imp: reorder (alphabetically) all command options in ICommandDefinition. (May affect plug-in developers)
 - V4?: Imp: Rename ISession.hostname to host
-- V4?: Refactor our horrendous conglomeration of confusing auth handler APIs - IAuthHandlerApi, BaseAuthHandler, AbstractAuthHandler, ApimlAuthHandler, etc. Consider extenders like VSCEs and plugins.
+- V4?: Refactor our collection of confusing auth handler APIs - IAuthHandlerApi, BaseAuthHandler, AbstractAuthHandler, ApimlAuthHandler, etc. Consider extenders like VSCEs and plugins.
