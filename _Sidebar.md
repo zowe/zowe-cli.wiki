@@ -1,7 +1,7 @@
 ## **_Zowe CLI_**
 * [Home](https://github.com/zowe/zowe-cli/wiki)
 * [Zowe V3: Considered changes](./Zowe-V3:--Considered-Changes)
-## **_IMPERATIVE_**
+## **_Imperative_**
 * [Core Features](./Core-Features)
   * [Imperative Configuration](./Imperative-Configuration)
   * [Defining Commands](./Defining-Commands)
