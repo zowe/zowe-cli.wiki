@@ -112,7 +112,7 @@ If you re-installed the latest version of Zowe onto a machine that already had a
 1. If you previously had the Secure Credential Store (SCS) plug-in installed, issue the following command so that the SCS plugin de-registers itself as a credential manager provider:
 
    ```
-   zowe scs revert --force
+   zowe scs revert --for-sure
    ```
 
 2. The Zowe Secure Credential Store is now automatically available as part of the Zowe CLI. Uninstall the old Secure Credential Store (SCS) plug-in to avoid unexpected behavior. Issue the following command:
