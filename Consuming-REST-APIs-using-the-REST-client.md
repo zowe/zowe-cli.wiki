@@ -11,6 +11,8 @@ To call a rest API using the Rest Client, you define a session that controls con
 - port
 - http / https
 - no, basic, or token auth
+- establish connection timeout
+- connection duration timeout
 
 After you create a *session*, you invoke `RestClient` with the proper HTTP verb method, and whether a string or JSON response is expected.
 
@@ -54,4 +56,39 @@ const postResponse = await RestClient.postExpectJSON<IPost>(session, "/posts", [
 
 // log server response id
 Logger.getConsoleLogger().debug("Id is: " + postResponse.id);
+```
+
+**Example 3:**
+
+The following syntax illustrates how to create a session with a timeout if the REST client takes over 1 second to connect to the host:
+
+```
+import { Session } from "@zowe/imperative";
+
+// Note that socketConnectTimeout is in milliseconds
+const session = new Session({
+    hostname: "www.example.com",
+    protocol: "https",
+    socketConnectTimeout: 1000
+});
+```
+
+**Example 4:**
+
+The following syntax illustrates how to create a session with a timeout if the REST request takes over 1 second to complete:
+
+```
+import { Session } from "@zowe/imperative";
+
+function myCallback() {
+    console.error("Request timed out");
+};
+
+// Note that requestCompletionTimeout is in milliseconds
+const session = new Session({
+    hostname: "www.example.com",
+    protocol: "https",
+    requestCompletionTimeout: 1000,
+    requestCompletionTimeoutCallback: myCallback
+});
 ```
