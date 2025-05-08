@@ -97,23 +97,23 @@ The following examples illustrate how to configure logging using the logging API
 ### Log to an isolated application log file
 Use the following syntax:
 ```typescript
-import { Imperative } from "@brightside/imperative";
-const appLogger = Imperative.api.appLogger;
+import { Logger } from "@zowe/imperative";
+const appLogger = Logger.getAppLogger();
 appLogger.debug("My debug data");
 ```
 ### Log to an Imperative CLI Framework log file
 Use the following syntax:
 ```typescript
-import { Imperative } from "@brightside/imperative";
-const imperativeLogger = Imperative.api.imperativeLogger;
+import { Logger } from "@zowe/imperative";
+const imperativeLogger = Logger.getImperativeLogger();
 imperativeLogger.debug("My debug data");
 ```
 
 ### Log to a console
 Use the following syntax:
 ```typescript
-import { Imperative } from "@brightside/imperative";
-const consoleLogger = Imperative.api.consoleLogger;
+import { Logger } from "@zowe/imperative";
+const consoleLogger = Logger.getConsoleLogger();
 consoleLogger.debug("My debug data");
 ```
 
@@ -124,7 +124,6 @@ You cannot create the Imperative CLI Framework API object when `Imperative.init(
 
 The following syntax illustrates the syntax that you can use when `Imperative.init()` fails:
 ```typescript
-import { Imperative } from "@brightside/imperative";
-Imperative.defaultConsole.debug("My debug data");
+import { Imperative } from "@zowe/imperative";
 Imperative.console.debug("My debug data");
 ```
