@@ -1,15 +1,22 @@
-Imperative CLI Framework uses [log4js](https://www.npmjs.com/package/log4js) as a framework for logging. Logging is available after `Imperative.init()` and in your command handlers.
+Imperative CLI Framework uses [winston](https://www.npmjs.com/package/winston) as a framework for logging. Logging is available after `Imperative.init()` and in your command handlers.
 
 You can direct logs to be written to the same log file that is used by Imperative CLI Framework or to a custom log file that contains information that is relevant to the application and is isolated from the imperative log files. You can control the log file names to use, the level of logging, and to which log files the data is written using the logging configuration. The level of logging (for example, `TRACE`, `DEBUG`, `INFO`, and so on) are also controllable programmatically.
 
 The [Imperative configuration document](https://github.com/zowe/imperative/wiki/Imperative-Configuration) allows you to configure logging via the `logging` property. See the [IImperativeLogsConfig](https://github.com/zowe/imperative/blob/master/packages/imperative/src/doc/IImperativeLogsConfig.ts) interface for full typedoc.
 
+- [Migrating from log4js](#migrating-from-log4js)
 - [Setting up logging](#setting-up-logging)
 - [Logging using the logging API](#logging-using-the-logging-api)
   - [Log to an isolated application log file](#log-to-an-isolated-application-log-file)
   - [Log to an Imperative CLI Framework log file](#log-to-an-imperative-cli-framework-log-file)
   - [Log to a console](#log-to-a-console)
 - [Logging when the Logging API is not available](#logging-when-the-logging-api-is-not-available)
+
+## Migrating from log4js
+
+Imperative recently migrated from the log4js library to winston to avoid clobbering downstream logging configurations. Winston encapsulates logger instances and avoids the use of global state. In most cases, existing log4js configurations will continue working with the new library without having to introduce changes to your application.
+
+However, if you are specifying a **tcp** appender in your log4js config, there is no direct replacement with Winston. To continue using TCP, you can initialize the logger using `Logger.fromWinstonConfig` instead, providing a Winston configuration object and a custom transport class that leverages a TCP socket.
 
 ## Setting up logging
 To set up Imperative CLI Framework, configure the following configuration files:
@@ -25,6 +32,7 @@ To set up Imperative CLI Framework, configure the following configuration files:
    *
    * Default will direct log output to
    * ~/.<app-name>/logs/<app-name>.log
+
    *
    * <app-name> is controlled via "name" setting in IImperativeConfig.
    */
