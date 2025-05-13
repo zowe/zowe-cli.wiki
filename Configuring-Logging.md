@@ -1,4 +1,4 @@
-Imperative CLI Framework uses [winston](https://www.npmjs.com/package/winston) as a framework for logging. Logging is available after `Imperative.init()` and in your command handlers.
+Imperative CLI Framework supports [log4js](https://www.npmjs.com/package/log4js) and [winston](https://www.npmjs.com/package/winston) as frameworks for logging. Logging is available after `Imperative.init()` and in your command handlers.
 
 You can direct logs to be written to the same log file that is used by Imperative CLI Framework or to a custom log file that contains information that is relevant to the application and is isolated from the imperative log files. You can control the log file names to use, the level of logging, and to which log files the data is written using the logging configuration. The level of logging (for example, `TRACE`, `DEBUG`, `INFO`, and so on) are also controllable programmatically.
 
@@ -14,9 +14,9 @@ The [Imperative configuration document](https://github.com/zowe/imperative/wiki/
 
 ## Migrating from log4js
 
-Imperative recently migrated from the log4js library to winston to avoid clobbering downstream logging configurations. Winston encapsulates logger instances and avoids the use of global state. In most cases, existing log4js configurations will continue working with the new library without having to introduce changes to your application.
+Imperative recently migrated from the log4js library to winston to avoid clobbering downstream logging configurations. Winston encapsulates logger instances and avoids the use of global state. In most cases, existing log4js configurations will continue working with the new library without having to introduce changes to your application. You can continue to use the `Logger.initLogger` function to initialize a log4js logger.
 
-However, if you are specifying a **tcp** appender in your log4js config, there is no direct replacement with Winston. To continue using TCP for your logger, you can initialize the logger using `Logger.fromWinstonConfig` instead, providing a Winston configuration object with a custom transport that leverages a TCP socket.
+However, if you want to start using winston, use the `Logger.fromLog4jsToWinston` function with your log4js configuration. Note that if you are specifying a **tcp** appender in your log4js config, there is no direct replacement with Winston. To continue using TCP for a winston logger, you can initialize the logger using `Logger.fromWinstonConfig` instead, providing a Winston configuration object with a custom transport that leverages a TCP socket.
 
 ## Setting up logging
 To set up Imperative CLI Framework, configure the following configuration files:
