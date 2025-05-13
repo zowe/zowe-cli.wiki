@@ -20,6 +20,8 @@ Env Variable | Description | Values | Default
 \<prefix\>\_APP\_LOG\_LEVEL | Application logger level (for example, your CLI built on Imperative) | Log4JS log levels (OFF, TRACE, DEBUG, INFO, WARN, ERROR, FATAL) | DEBUG
 \<prefix\>\_IMPERATIVE\_LOG\_LEVEL | Imperative core logger level (i.e. internal imperative) | Log4JS log levels (OFF, TRACE, DEBUG, INFO, WARN, ERROR, FATAL) | DEBUG
 \<prefix\>\_CLI\_HOME | The directory to place the Imperative CLI home directory. The home directory is always prefixed with "." and contains profiles, logs, settings, and more. | A valid file system path. | `require('os').homedir()`
+\<prefix\>\_SOCKET\_CONNECT\_TIMEOUT | The number of milliseconds the Imperative REST client should wait to establish an initial connection to a server before timing out. | 0 - Infinity | 60000
+\<prefix\>\_REQUEST\_COMPLETION\_TIMEOUT | The number of milliseconds the Imperative REST client should wait between sending a request and receiving all responses from the server before timing out. | 0 - Infinity | Undefined
 \<prefix\>\_OPT\_\<option name\> | Imperative allows (almost) any command line option to be specified via environment variable. | Dictated by the command definition. | Dictated by the command definition.
 
 
