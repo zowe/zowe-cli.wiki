@@ -66,12 +66,10 @@ You can specify the following properties of a schema to further refine the funct
 - [includeInTemplate](#Include-a-property-in-a-template-team-config-file-with-includeInTemplate)
 - [secure](#store-data-securely-with-the-secure-property)
 
-Refer to the code comments in the [IProfileProperty](https://github.com/zowe/imperative/blob/master/packages/profiles/src/doc/definition/IProfileProperty.ts) interface for more information.
+Refer to the code comments in the [IProfileProperty](https://docs.zowe.org/stable/typedoc/interfaces/_zowe_imperative.iprofileproperty) interface for more information.
 
 ### Expose profile options with the optionDefinition property
 To expose a profile property to CLI users, you must specify an `optionDefinition` for the property. Define an optionDefinition if users will need to provide input on that property.
-
-For information about how you apply optionDefinition in a profile schema, see [Auto-generated Create Profile Command](#auto-generated-create-profile-command).
 
 ### Include a property in a template team config file with includeInTemplate 
 
@@ -124,7 +122,7 @@ myParent: {
 ```
 
 
-For more information on how to manage secure property values, see [Managing Secure Properties](./Managing-Secure-Properties).
+For more information on how to manage secure property values, see [Managing Secure Properties](../Managing-Secure-Properties).
 
 ## Configure commands to load profiles
 After you define the profile `types` on your configuration document, you specify the profile `type` (or types) that you want the command to load in the `profiles` property in the command definition document.
@@ -194,7 +192,7 @@ Dependencies are loaded automatically when the profile that contains the `depend
 
 ## API to access profiles from a CLI app
 
-Once Imperative has loaded the required/optional profiles for a command, they are passed to the command handler on the handler parameters object. Typically, CLI commands do not have to directly access profiles. Values specified within profiles are automatically merged with command-line parameters and environment variables before the CLI command's command handler is invoked by imperative. The params: IHandlerParameters argument of a command handler contains a set of values that have already been merged appropriately. See [Command Option Precedence](./Command-Option-Precedence.md) for details on how the appropriate values are determined.
+Once Imperative has loaded the required/optional profiles for a command, they are passed to the command handler on the handler parameters object. Typically, CLI commands do not have to directly access profiles. Values specified within profiles are automatically merged with command-line parameters and environment variables before the CLI command's command handler is invoked by imperative. The params: IHandlerParameters argument of a command handler contains a set of values that have already been merged appropriately. See [Command Option Precedence](../Command-Option-Precedence) for details on how the appropriate values are determined.
 
 ## API to access profiles from a GUI app
 You may want to access the user's profiles from apps other than command-line apps (like a client GUI app or IDE/Editor extension). You can access the users profiles using the ProfileInfo API.
