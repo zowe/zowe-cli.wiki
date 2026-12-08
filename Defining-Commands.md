@@ -1,10 +1,10 @@
 # Overview
-To build an Imperative CLI, you must supply command definitions on the `definitions` or `commandModulesGlobs` properties in the [Imperative configuration document](https://github.com/zowe/imperative/wiki/Imperative-Configuration). 
+To build an Imperative CLI, you must supply command definitions on the `definitions` or `commandModuleGlobs` properties in the [Imperative configuration object](https://github.com/zowe/zowe-cli/wiki/Imperative-Configuration). 
 
-Detailed documentation for the command definition can be found in the typedoc of the [ICommandDefinition](https://github.com/zowe/imperative/blob/master/packages/cmd/src/doc/ICommandDefinition.ts) interface. 
+Detailed documentation for the command definition can be found in the typedoc of the [ICommandDefinition](https://docs.zowe.org/stable/typedoc/interfaces/_zowe_imperative.icommanddefinition) interface. 
 
 ## Definitions
-Command definitions are JSON documents that describe the structure of the commands:
+Command definitions are JSON objects that describe the structure of the commands:
 ```json
 "definitions": [{
         "name": "hello",
@@ -18,7 +18,7 @@ Given the example above, if we assume the base CLI executable is `samp`, we can 
 samp hello
 ```
 
-The `handler` property must contain a file path to a Node.js `require()`-able module that uses `export default` and implements the [ICommandHandler](https://github.com/zowe/imperative/blob/master/packages/cmd/src/doc/handler/ICommandHandler.ts) interface. 
+The `handler` property must contain a file path to a Node.js `require()`-able module that uses `export default` and implements the [ICommandHandler](https://docs.zowe.org/stable/typedoc/interfaces/_zowe_imperative.icommandhandler) interface. 
 
 ### Using Module Globs
 You can choose to keep command definitions in separate `js` or `ts` files and use the `commandModuleGlobs` property. You can specify file glob patterns that imperative will use to "search" for command definition modules:
@@ -92,5 +92,5 @@ export const definition: ICommandDefinition = {
 ``` 
 In the above example, the `options` property is passed on and "merged" with the `options` property of all children in the "my-group" group. The effect being, "common-option" is now an option on "Cmd1Definition", "Cmd2Definition", and "Cmd3Definition", assuming they are NOT of type "group" (notice the `ignoreNodes` specification). 
 
-See the [ICommandDefinition](https://github.com/zowe/imperative/blob/master/packages/cmd/src/doc/ICommandDefinition.ts) interface typedoc for details.
+See the [ICommandDefinition](https://docs.zowe.org/stable/typedoc/interfaces/_zowe_imperative.icommanddefinition) interface typedoc for details.
 
