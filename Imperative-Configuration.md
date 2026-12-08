@@ -4,10 +4,10 @@ A key component of an Imperative-based CLI is its Imperative configuration objec
 **Note:** The general Imperative philosophy is to assume you would like all features enabled by default. This philosophy cuts down on the amount of required configuration and provides the most "out of the box" value without needing to understand all configuration or features.
 
 # Configuration
-You must supply the configuration document in your `package.json`. There are two forms of the `package.json` configuration.
+You must specify the configuration object in your `package.json`. There are two forms of the `package.json` configuration.
 
 ## Supplying Configuration in package.json
-You can supply the entire static configuration document in your `package.json` using the `imperative` property:
+You can supply the entire static configuration object in your `package.json` using the `imperative` property:
 ```json
 "imperative": {
     "productDisplayName": "Example Command Line Interface",
@@ -22,7 +22,7 @@ You can supply the entire static configuration document in your `package.json` u
 }
 ```
 ## Supplying a Configuration Module
-You can supply the configuration document in a module and "point" to it using the `imperative` property in your `package.json`:
+You can supply the configuration object in a module and "point" to it using the `imperative` property in your `package.json`:
 ```json
 "imperative": {
     "configurationModule": "lib/pluginDef.js"
